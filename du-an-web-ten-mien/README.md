@@ -141,7 +141,32 @@ Checklist trước khi công bố (đánh dấu từng dòng):
 
 ---
 
-## 5. Việc anh/chị cần cung cấp để bắt đầu
+## 5. Gói Vercel & chi phí (kiểm tra ngày 08/12/2026)
+
+**Hiện trạng:** tài khoản `Lê Thăng's projects` đang ở **gói Hobby (miễn phí)**. Hệ thống thanh toán của Vercel báo tài khoản chưa có gói trả phí.
+
+| Tiêu chí | Hobby (đang dùng) | Pro (đề xuất) |
+|---|---|---|
+| Giá | 0 đ | 20 USD/tháng (1 người deploy, kèm 20 USD tín dụng sử dụng/tháng) |
+| **Dùng cho kinh doanh** | **Không** – điều khoản Vercel: chỉ dùng "cá nhân hoặc phi thương mại"; Vercel có quyền gỡ site không báo trước | **Có** |
+| Số website (project) | 200 | Không giới hạn |
+| Tên miền / 1 website | 50 | Không giới hạn |
+| Băng thông | 100 GB/tháng | 1 TB/tháng, vượt ~0,15 USD/GB |
+| Lượt deploy/ngày | 100 | 6.000 |
+| Khi vượt giới hạn | Site bị tạm dừng, thường phải chờ 30 ngày | Tính thêm phí theo mức dùng |
+| Dùng thử | – | 14 ngày, 1 lần/tài khoản; hết hạn mà không thêm thẻ thì tự về Hobby |
+
+**Kết luận:** giới hạn **số lượng** của Hobby vẫn đủ cho vài chục tên miền. Lý do phải lên **Pro** là **pháp lý/rủi ro**: site doanh nghiệp, gia công, bán hàng là mục đích thương mại. Để ở Hobby thì vi phạm điều khoản, và site có thể bị gỡ đúng lúc đang chạy quảng cáo.
+
+**Ước tính chi phí 1 năm:** 20 USD × 12 = **240 USD/năm** (khoảng 6 triệu đồng) cho **toàn bộ** các website. Không tính phí theo số tên miền. Website giới thiệu doanh nghiệp/landing có lưu lượng vừa phải thường nằm trong phần tín dụng 20 USD đã kèm theo gói.
+
+**Thời điểm nâng cấp:** dựng và chạy thử trên Hobby (Giai đoạn 1–3), **nâng cấp Pro trước khi go-live** (Giai đoạn 4). Như vậy không tốn phí trong lúc chưa có khách truy cập.
+
+**Cách nâng cấp (chủ tài khoản tự làm, cần thẻ Visa/Master quốc tế):** Vercel Dashboard → chọn team → **Settings → Billing** → **Upgrade to Pro** → nhập thẻ.
+
+---
+
+## 6. Việc anh/chị cần cung cấp để bắt đầu
 
 1. **Danh sách đầy đủ các tên miền** (hiện mới thấy `kimgialong.com` trên Vercel) – điền vào `danh-muc-ten-mien.csv`.
 2. **Vai trò mong muốn** của từng tên miền (A/B/C/D ở mục 2).
