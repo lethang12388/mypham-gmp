@@ -141,7 +141,7 @@ Checklist trước khi công bố (đánh dấu từng dòng):
 
 ---
 
-## 5. Gói Vercel & chi phí (kiểm tra ngày 08/12/2026)
+## 5. Gói hosting & chi phí: Vercel và Netlify (kiểm tra ngày 08/12/2026)
 
 **Hiện trạng:** tài khoản `Lê Thăng's projects` đang ở **gói Hobby (miễn phí)**. Hệ thống thanh toán của Vercel báo tài khoản chưa có gói trả phí.
 
@@ -163,6 +163,37 @@ Checklist trước khi công bố (đánh dấu từng dòng):
 **Thời điểm nâng cấp:** dựng và chạy thử trên Hobby (Giai đoạn 1–3), **nâng cấp Pro trước khi go-live** (Giai đoạn 4). Như vậy không tốn phí trong lúc chưa có khách truy cập.
 
 **Cách nâng cấp (chủ tài khoản tự làm, cần thẻ Visa/Master quốc tế):** Vercel Dashboard → chọn team → **Settings → Billing** → **Upgrade to Pro** → nhập thẻ.
+
+
+### 5.1. So sánh với Netlify (repo này đang được nối với 1 site Netlify)
+
+Netlify tính phí theo **credit** (giống "điểm" trả trước). Mỗi việc trừ một số credit (theo tài liệu Netlify, ngày 08/12/2026):
+
+| Việc | Trừ credit |
+|---|---|
+| 1 GB dữ liệu gửi tới khách xem web | 20 |
+| 1 lần đăng bản mới lên web chính thức (deploy) | 15 |
+| 10.000 lượt tải (request) | 2 |
+| Form liên hệ/báo giá | **Miễn phí, không giới hạn** |
+
+| Tiêu chí | Vercel Hobby | Vercel Pro | Netlify Free | Netlify Personal | Netlify Pro |
+|---|---|---|---|---|---|
+| Giá/tháng | 0 | 20 USD | 0 | 9 USD | 20 USD |
+| Dùng cho kinh doanh | **Không** | Có | Có (điều khoản không cấm) | Có | Có |
+| Băng thông có sẵn | 100 GB | 1 TB | 300 credit ≈ tối đa 15 GB | 1.000 credit ≈ tối đa 50 GB | 3.000 credit ≈ tối đa 150 GB |
+| Số website | 200 | Không giới hạn | 500 | 500 | 500 |
+| Form báo giá có sẵn | Không (phải nối dịch vụ ngoài) | Không (phải nối dịch vụ ngoài) | Có, miễn phí | Có, miễn phí | Có, miễn phí |
+| Khi dùng hết | Tạm dừng site | Tính thêm phí | **Tạm dừng TẤT CẢ site** đến tháng sau | Tạm dừng tất cả site, trừ khi bật tự nạp thêm (500 credit = 5 USD) | Như Personal (1.500 credit = 10 USD) |
+
+**Ước tính cho 1 site doanh nghiệp/gia công cỡ vừa** (ước tính của Claude, không phải số của Netlify): khoảng 5.000 lượt xem/tháng, trang khoảng 2 MB → ~10 GB (200 credit), 4 lần cập nhật nội dung (60 credit), lượt tải (~30 credit). Tổng **~290 credit/site/tháng**.
+- Netlify Free (300 credit): chỉ vừa đủ **1 site**. Chạy quảng cáo tăng traffic là toàn bộ site tắt.
+- Netlify Personal (1.000 credit): khoảng **3 site** cỡ này.
+- Vercel Pro (1 TB): dư cho **vài chục site** cỡ này.
+
+**Đề xuất:**
+1. **Chọn Vercel Pro (20 USD/tháng)** nếu có từ 3 tên miền có web thật trở lên hoặc sẽ chạy quảng cáo. Lý do: băng thông lớn gấp ~7 lần Netlify Pro cùng giá; vượt mức thì tính thêm phí chứ không tắt site; tên miền `kimgialong.com` đã gắn sẵn ở Vercel. Form báo giá nối qua email hoặc Google Sheets.
+2. **Chọn Netlify Personal (9 USD/tháng)** nếu chỉ có 1–2 site, lưu lượng nhỏ và muốn tiết kiệm. Ưu điểm là form báo giá miễn phí có sẵn. Bắt buộc **bật tự nạp credit** để site không bị tắt.
+3. **Chỉ dùng 1 nhà cung cấp** để khỏi trả phí 2 nơi. Nếu chọn Vercel thì ngắt kết nối Netlify với repo này (site Netlify `friendly-mochi-6e499e`), và ngược lại.
 
 ---
 
