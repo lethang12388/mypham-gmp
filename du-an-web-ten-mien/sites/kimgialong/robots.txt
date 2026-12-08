@@ -1,0 +1,6 @@
+# BẢN NHÁP: chặn Google lập chỉ mục. Khi go-live đổi thành:
+# User-agent: *
+# Allow: /
+# Sitemap: https://kimgialong.com/sitemap.xml
+User-agent: *
+Disallow: /

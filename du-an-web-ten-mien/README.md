@@ -197,7 +197,38 @@ Netlify tính phí theo **credit** (giống "điểm" trả trước). Mỗi vi�
 
 ---
 
-## 6. Việc anh/chị cần cung cấp để bắt đầu
+## 6. Site `kimgialong.com` – đang dựng (bắt đầu 08/12/2026)
+
+**Quyết định đã chốt:** dùng **Vercel Pro**. Dựng `kimgialong.com` trước, vai trò **A + B** (giới thiệu doanh nghiệp + nhận gia công OEM/ODM). Nếu vai trò khác, báo để chỉnh.
+
+**Mã nguồn:** `sites/kimgialong/`. Đây là site tĩnh (HTML/CSS) nên tải nhanh, không cần build và gần như không tốn tài nguyên.
+
+| File | Dùng để |
+|---|---|
+| `index.html` | Trang chủ: dịch vụ, sản phẩm gia công, quy trình 8 bước, năng lực, hỏi đáp, form báo giá |
+| `chinh-sach-bao-mat.html` | Chính sách bảo mật (cần có khi thu thập SĐT khách) |
+| `assets/main.js` | **Điền hotline và Zalo ở đầu file.** Nút gọi/Zalo trên toàn site tự cập nhật |
+| `api/lien-he.js` | Nhận form báo giá, chuyển vào Google Sheets |
+| `../../tich-hop/google-sheets-nhan-form.gs` | Đoạn mã dán vào Google Sheets để nhận khách, có hướng dẫn cài 10 phút ngay trong file |
+
+**Việc cần điền trước go-live** (các ô **màu vàng** trên web nháp):
+- [ ] Số liệu nổi bật: số năm kinh nghiệm, số thương hiệu đã gia công, công suất/tháng
+- [ ] Thời gian từng bước trong quy trình 8 bước; MOQ; thời gian làm mẫu
+- [ ] Địa chỉ nhà máy, diện tích, số người R&D, các dạng bào chế sản xuất được
+- [ ] Tên chứng nhận thực tế (chỉ ghi chứng nhận đã có giấy)
+- [ ] Hotline/Zalo, email, địa chỉ; tên pháp lý công ty, mã số thuế
+- [ ] Ảnh nhà xưởng thật (thay hình minh hoạ chai lọ)
+- [ ] Cài Google Sheets nhận form, rồi điền `LEAD_WEBHOOK_URL` + `LEAD_WEBHOOK_SECRET` trên Vercel
+
+**Khi go-live:**
+1. Xoá dải "Bản nháp" và dòng `noindex` trong 3 file HTML; mở `robots.txt` theo hướng dẫn trong file.
+2. Nâng cấp Vercel Pro (mục 5).
+3. Gắn tên miền vào project, tạo bản ghi DNS trên Cloudflare theo giá trị Vercel đưa ra (mục 3 – Giai đoạn 3), chọn chế độ *DNS only*.
+4. Chạy checklist Giai đoạn 4.
+
+---
+
+## 7. Việc anh/chị cần cung cấp để bắt đầu
 
 1. **Danh sách đầy đủ các tên miền** (hiện mới thấy `kimgialong.com` trên Vercel) – điền vào `danh-muc-ten-mien.csv`.
 2. **Vai trò mong muốn** của từng tên miền (A/B/C/D ở mục 2).
