@@ -11,7 +11,8 @@
 | Tên miền đã gắn vào Vercel | `kimgialong.com` (đã xác minh) |
 | Nơi quản lý DNS | Cloudflare (nameserver `cullen` / `dell.ns.cloudflare.com`) |
 | Website đang chạy trên Vercel | **Chưa có** – tài khoản Vercel chưa có project nào |
-| Các tên miền khác | **Chưa có trong danh sách** → cần anh/chị bổ sung vào `danh-muc-ten-mien.csv` |
+| Các tên miền khác | **~30 tên miền** quản lý ở P.A Việt Nam, kiểm kê ngày 28/10/2026 trong tài liệu "Kế hoạch triển khai 30 tên miền". Đã chép vào `danh-muc-ten-mien.csv`; tình trạng lấy theo ngày 28/10, cần kiểm lại |
+| Project Vercel cũ | Ngày 28/10 có 5 project (gồm `bio-pama`); ngày 08/12 tài khoản kết nối được có **0 project**. Cần xác nhận đã xoá, hay nằm ở tài khoản/team khác |
 
 ---
 
@@ -41,6 +42,31 @@ Tư duy giống **xếp danh mục SKU**: mỗi SKU có một vai trò (sản ph
 
 **Việc cần làm:** điền cột `vai_tro` trong file [`danh-muc-ten-mien.csv`](danh-muc-ten-mien.csv) cho từng tên miền.
 **Cổng duyệt:** mỗi tên miền có đúng 1 vai trò; tên miền vai trò D ghi rõ chuyển về đâu.
+
+---
+
+## 2A. Kiến trúc thương hiệu: Kim Gia Long là mẹ, các thương hiệu khác là con (chốt 08/12/2026)
+
+Mô hình **thương hiệu bảo chứng**: mỗi thương hiệu con có tên, bao bì, khách hàng riêng, nhưng luôn ghi "Một thương hiệu của Kim Gia Long". Nghĩ theo kiểu nhà máy: Kim Gia Long là **nhà máy + phiếu công bố** (nguồn uy tín), mỗi thương hiệu con là **một dòng sản phẩm** dùng chung uy tín đó.
+
+| Tầng | Thương hiệu | Tên miền chính | Website làm gì |
+|---|---|---|---|
+| **1 – Mẹ** | **Kim Gia Long** | Cần chốt: `kimgialong.com.vn` (chốt cũ 28/10) hay `kimgialong.com` | Hồ sơ công ty, nhà máy, chứng nhận, **danh sách thương hiệu con**, nhận gia công |
+| **2 – Con** | Biopama | `biopama.com` | Web thương hiệu con (enzyme sinh học) |
+| | Dymod | `dymod.com` | Web thương hiệu con (chăm sóc tóc, kênh salon) |
+| | Reagle | `reagle.vn` | Web thương hiệu con (nhãn hiệu đã đăng ký) |
+| | Anwany | `anwany.com` | Web thương hiệu con (chăm sóc tóc) |
+| | Degate, Anlacos | `degate.vn`, `anlacos.vn` | Landing tối thiểu |
+| | Lustac | `lustac.com` | Trang giữ chỗ "Thương hiệu thuộc Kim Gia Long" |
+| **3 – B2B** | Kim Gia Long (gia công) | `giacongmyphamtoc.com` + 4 landing ngách | Thu khách đặt gia công, tất cả về **một form** |
+
+**Quy tắc bắt buộc cho mọi web thương hiệu con** (giống quy định nhãn phụ, ghi giống nhau trên mọi sản phẩm):
+1. Chân trang ghi: *"[Tên thương hiệu] – Một thương hiệu của Công ty [tên pháp lý Kim Gia Long]"* + link về web Kim Gia Long.
+2. Web Kim Gia Long có mục **"Hệ thương hiệu"** dẫn sang từng web con. Liên kết hai chiều giúp Google hiểu các web cùng một chủ, cộng uy tín cho nhau.
+3. Dùng chung bộ khung kỹ thuật (cùng repo, mỗi thương hiệu một thư mục `sites/<ten>`), chỉ đổi logo, màu, nội dung.
+4. Chung một nơi nhận khách: form của mọi web đổ về cùng 1 Google Sheet, có cột "nguồn = tên miền" để biết thương hiệu nào ra khách.
+
+**Thứ tự ưu tiên:** Kim Gia Long trước. Biopama và các thương hiệu con làm **sau**, khi web mẹ đã chạy.
 
 ---
 
@@ -135,9 +161,10 @@ Checklist trước khi công bố (đánh dấu từng dòng):
 
 ## 4. Thứ tự triển khai các tên miền
 
-1. **`kimgialong.com`** – làm trước, làm đủ 5 giai đoạn (tạo bộ khung chuẩn).
-2. Các tên miền vai trò **D** – chỉ cần cài chuyển hướng, làm trong 1 buổi.
-3. Các tên miền vai trò **B / C** – dùng lại bộ khung, mỗi site ~1 tuần (chủ yếu là thời gian chuẩn bị nội dung).
+1. **Kim Gia Long (thương hiệu mẹ)** – làm trước, đủ 5 giai đoạn, tạo bộ khung chuẩn và mục "Hệ thương hiệu".
+2. **Tên miền chỉ chuyển hướng** (`.vn` phụ, tên miền sản phẩm) – cài quy tắc chuyển hướng trên Cloudflare, làm trong 1 buổi.
+3. **Cụm B2B gia công** (`giacongmyphamtoc.com` + landing ngách) – dùng lại khung và form của KGL.
+4. **Thương hiệu con** (Biopama, Dymod, Reagle, Anwany, Degate, Anlacos) – dùng lại khung, mỗi web ~1 tuần, chủ yếu là thời gian chuẩn bị nội dung. Trang bán hàng chạy quảng cáo vẫn để ở Webcake như kế hoạch 28/10.
 
 ---
 
@@ -230,7 +257,8 @@ Netlify tính phí theo **credit** (giống "điểm" trả trước). Mỗi vi�
 
 ## 7. Việc anh/chị cần cung cấp để bắt đầu
 
-1. **Danh sách đầy đủ các tên miền** (hiện mới thấy `kimgialong.com` trên Vercel) – điền vào `danh-muc-ten-mien.csv`.
-2. **Vai trò mong muốn** của từng tên miền (A/B/C/D ở mục 2).
-3. Tư liệu cho site chính: logo, ảnh nhà xưởng, chứng nhận, danh sách sản phẩm, hotline/Zalo, email nhận báo giá.
-4. Xác nhận: `kimgialong.com` là site doanh nghiệp, gia công, hay bán lẻ?
+1. ~~Danh sách tên miền~~ → đã có ~30 tên miền từ kế hoạch 28/10, xem `danh-muc-ten-mien.csv`.
+2. ~~Vai trò tên miền~~ → đã chốt kiến trúc mẹ–con (mục 2A).
+3. **Chốt tên miền chính của Kim Gia Long:** `kimgialong.com.vn` (như chốt 28/10) hay chuyển sang `kimgialong.com`.
+4. Tư liệu cho web Kim Gia Long: logo, ảnh nhà xưởng, chứng nhận, hotline/Zalo, email nhận báo giá, tên pháp lý + MST.
+5. Mỗi thương hiệu con: logo + 1 câu mô tả (dùng cho mục "Hệ thương hiệu").
