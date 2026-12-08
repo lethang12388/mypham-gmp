@@ -1,0 +1,5 @@
+# Netlify chỉ dùng để XEM TRƯỚC (deploy preview) khi mở PR.
+# Web chính thức sẽ chạy trên Vercel (xem du-an-web-ten-mien/README.md).
+[build]
+  publish = "du-an-web-ten-mien/sites/kimgialong"
+  command = ""
