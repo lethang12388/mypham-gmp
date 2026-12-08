@@ -1,0 +1,149 @@
+# DỰ ÁN TRIỂN KHAI WEBSITE CHO CÁC TÊN MIỀN
+
+> Cách đọc: tài liệu đi theo đúng thứ tự làm. Mỗi giai đoạn có **đầu vào → việc làm → đầu ra (cổng duyệt)**, giống quy trình phát triển sản phẩm: brief → công thức → mẫu thử → test ổn định → sản xuất lô đầu.
+
+---
+
+## 0. Hiện trạng (kiểm tra ngày 08/12/2026)
+
+| Hạng mục | Tình trạng |
+|---|---|
+| Tên miền đã gắn vào Vercel | `kimgialong.com` (đã xác minh) |
+| Nơi quản lý DNS | Cloudflare (nameserver `cullen` / `dell.ns.cloudflare.com`) |
+| Website đang chạy trên Vercel | **Chưa có** – tài khoản Vercel chưa có project nào |
+| Các tên miền khác | **Chưa có trong danh sách** → cần anh/chị bổ sung vào `danh-muc-ten-mien.csv` |
+
+---
+
+## 1. Định nghĩa dự án theo 5W1H
+
+| | Câu hỏi | Trả lời cho dự án này |
+|---|---|---|
+| **What** – Là gì? | Làm gì? | Mỗi tên miền có một website **đúng vai trò**, chạy HTTPS, đo được khách truy cập và nhận được yêu cầu báo giá/đơn hàng. |
+| **Why** – Vì sao? | Để được gì? | Tên miền chưa có web giống **vỏ hộp chưa chiết rót**: tốn phí gia hạn mà không bán được. Website là "hồ sơ năng lực" 24/7 cho khách OEM và là nơi khách lẻ kiểm tra độ uy tín (chứng nhận, số công bố). |
+| **Who** – Ai làm? | Vai trò | Chủ dự án (anh/chị): duyệt vai trò tên miền, nội dung, hình ảnh. Kỹ thuật (Claude + người hỗ trợ): dựng web, gắn tên miền, đo lường. QA/pháp chế nội bộ: soát câu chữ quảng cáo mỹ phẩm. |
+| **When** – Khi nào? | Mốc thời gian | 5 tuần cho tên miền chính, sau đó mỗi tên miền phụ ~1 tuần (xem mục 3). |
+| **Where** – Ở đâu? | Hạ tầng | Mã nguồn: repo GitHub này. Chạy web: Vercel. DNS: Cloudflare (giữ nguyên). |
+| **How** – Làm thế nào? | Cách làm | Phân vai tên miền → chuẩn bị nội dung → dựng web từ 1 bộ khung dùng chung → gắn tên miền → kiểm thử → go-live → đo và tối ưu hằng tháng. |
+
+---
+
+## 2. Bước 0 – Phân vai cho từng tên miền (làm đầu tiên, quyết định mọi thứ phía sau)
+
+Tư duy giống **xếp danh mục SKU**: mỗi SKU có một vai trò (sản phẩm chủ lực, sản phẩm kéo traffic, sản phẩm phòng vệ giá). Tên miền cũng vậy – có 4 vai trò thường gặp:
+
+| Vai trò | Dùng khi | Ví dụ trong ngành mỹ phẩm | Cần website riêng? |
+|---|---|---|---|
+| **A. Site thương hiệu / doanh nghiệp** | Tên miền trùng tên công ty | `kimgialong.com` – giới thiệu công ty, nhà máy, chứng nhận | Có – đầy đủ |
+| **B. Site gia công OEM/ODM (B2B)** | Muốn tách khách sỉ/thương hiệu đặt gia công | `giacong…com` – quy trình gia công, MOQ, form báo giá | Có – tập trung chuyển đổi |
+| **C. Landing sản phẩm / dòng sản phẩm** | Chạy quảng cáo cho 1 dòng (ví dụ serum, kem chống nắng) | `…serum.com` – 1 trang, 1 thông điệp, 1 nút mua/đăng ký | Có – 1 trang |
+| **D. Tên miền phòng vệ** | Mua để chống người khác lấy (.vn, .com.vn, gõ sai chính tả) | `kimgialong.vn` → chuyển hướng về `kimgialong.com` | **Không** – chỉ cài chuyển hướng 301 |
+
+**Việc cần làm:** điền cột `vai_tro` trong file [`danh-muc-ten-mien.csv`](danh-muc-ten-mien.csv) cho từng tên miền.
+**Cổng duyệt:** mỗi tên miền có đúng 1 vai trò; tên miền vai trò D ghi rõ chuyển về đâu.
+
+---
+
+## 3. Lộ trình 5 giai đoạn
+
+### Giai đoạn 1 – Chuẩn bị (Tuần 1) ≈ "viết brief sản phẩm"
+
+| # | Việc làm | Ví dụ cụ thể | Người làm |
+|---|---|---|---|
+| 1.1 | Kiểm kê tên miền: nơi mua, ngày hết hạn, ai giữ tài khoản | Đăng nhập nhà đăng ký (Mắt Bão / PA / Tenten / Namecheap…) → ghi ngày hết hạn, **bật tự gia hạn** | Chủ dự án |
+| 1.2 | Đưa DNS các tên miền về **một nơi** (Cloudflare) | `kimgialong.com` đã ở Cloudflare → làm tương tự cho tên miền còn lại | Kỹ thuật |
+| 1.3 | Chốt vai trò từng tên miền (mục 2) | | Chủ dự án |
+| 1.4 | Chốt 1 hành động chính cho mỗi site | Site A: "Gửi yêu cầu tư vấn"; Site B: "Nhận báo giá gia công"; Site C: "Mua ngay / Nhắn Zalo" | Chủ dự án |
+
+**Đầu ra:** file danh mục tên miền đã điền đủ + 1 câu mục tiêu cho mỗi site.
+
+### Giai đoạn 2 – Nội dung & hình ảnh (Tuần 2–3) ≈ "chốt công thức"
+
+Danh sách trang tối thiểu cho **site A/B (doanh nghiệp + gia công GMP)**:
+
+| Trang | Nội dung phải có | Tư liệu cần gom |
+|---|---|---|
+| Trang chủ | Câu định vị 1 dòng + 3 con số năng lực (ví dụ: diện tích nhà xưởng, công suất/tháng, số thương hiệu đã gia công) + nút liên hệ | Ảnh nhà xưởng, logo khách hàng (nếu được phép) |
+| Giới thiệu | Lịch sử, đội ngũ R&D, **chứng nhận CGMP-ASEAN**, ISO (nếu có) | Bản scan chứng nhận |
+| Năng lực sản xuất | Dây chuyền theo dạng bào chế: kem, gel, serum, lotion, sữa rửa mặt, dầu gội… | Ảnh/video từng dây chuyền |
+| Quy trình gia công | 6–8 bước: tư vấn → nghiên cứu công thức → mẫu thử → công bố mỹ phẩm → thiết kế bao bì → sản xuất → giao hàng | Thời gian từng bước, MOQ |
+| Sản phẩm / Danh mục | Mỗi sản phẩm: tên, thành phần chính, công dụng, **số phiếu công bố** | Bảng thông tin sản phẩm |
+| Liên hệ / Báo giá | Form ngắn (tên, SĐT, loại sản phẩm, số lượng dự kiến), nút Zalo, bản đồ | Hotline, Zalo OA, địa chỉ |
+| Chính sách | Bảo mật thông tin, đổi trả (nếu bán lẻ) | |
+
+**Lưu ý pháp lý khi viết nội dung (bắt buộc soát trước khi đăng):**
+- Không dùng từ khiến mỹ phẩm bị hiểu như thuốc: *"điều trị", "trị dứt điểm", "đặc trị", "tái tạo tế bào"…* → thay bằng *"hỗ trợ", "giúp da trông…", "dưỡng ẩm"*.
+- Công dụng ghi trên web phải khớp với hồ sơ công bố mỹ phẩm đã nộp.
+- Nếu web có giỏ hàng/đặt mua trực tuyến: làm thủ tục **thông báo website thương mại điện tử với Bộ Công Thương** (online.gov.vn) trước khi mở bán.
+
+**Đầu ra:** thư mục nội dung (văn bản + ảnh) đã được chủ dự án duyệt.
+
+### Giai đoạn 3 – Dựng web & gắn tên miền (Tuần 3–4) ≈ "làm mẫu thử"
+
+Cách làm kỹ thuật (Claude thực hiện được trong repo này):
+
+```
+du-an-web-ten-mien/
+└── sites/
+    ├── kimgialong/      ← site A, dựng trước
+    ├── <ten-mien-2>/    ← dùng lại khung, đổi nội dung + màu
+    └── ...
+```
+
+- **Một bộ khung dùng chung** cho mọi site (giống dùng chung 1 nền công thức, chỉ đổi hoạt chất & hương): nhanh, đồng bộ, sửa 1 lần áp dụng cho tất cả.
+- Mỗi site = **1 project Vercel**, trỏ vào thư mục riêng trong repo. Mỗi lần sửa nội dung và đẩy lên GitHub, Vercel tự cập nhật.
+
+**Các bước gắn `kimgialong.com` (Cloudflare → Vercel):**
+1. Tạo project Vercel từ thư mục `sites/kimgialong`.
+2. Vào **Vercel → Project → Settings → Domains** → thêm `kimgialong.com` và `www.kimgialong.com`.
+3. Vercel hiện ra bản ghi DNS cần tạo (thường là 1 bản ghi **A** cho `@` và 1 bản ghi **CNAME** cho `www`). Lấy **đúng giá trị Vercel hiển thị**.
+4. Vào **Cloudflare → DNS** → tạo đúng các bản ghi đó, để chế độ **DNS only (đám mây xám)** để Vercel tự cấp chứng chỉ HTTPS.
+5. Chọn 1 bản chính (khuyên dùng `kimgialong.com`), bản còn lại chuyển hướng 301 về bản chính.
+6. Chờ 5–30 phút → Vercel báo "Valid Configuration" là xong.
+
+**Tên miền vai trò D (phòng vệ):** không cần project; tạo quy tắc chuyển hướng 301 trên Cloudflare (Rules → Redirect Rules) về site chính.
+
+**Đầu ra:** site chạy được trên tên miền thật, có HTTPS.
+
+### Giai đoạn 4 – Kiểm thử & Go-live (Tuần 5) ≈ "test ổn định, xuất lô đầu"
+
+Checklist trước khi công bố (đánh dấu từng dòng):
+
+- [ ] Mở được cả `https://kimgialong.com` và `https://www.kimgialong.com` (bản phụ tự chuyển về bản chính)
+- [ ] Ổ khóa HTTPS hiển thị, không cảnh báo
+- [ ] Xem tốt trên điện thoại (khách mỹ phẩm >70% vào từ điện thoại)
+- [ ] Gửi thử form báo giá → email/Zalo nhận được trong 1 phút
+- [ ] Nút gọi điện / Zalo bấm được trên điện thoại
+- [ ] Không còn chữ mẫu, ảnh mẫu
+- [ ] Câu chữ đã qua bước soát pháp lý (mục Giai đoạn 2)
+- [ ] Gắn Google Analytics 4 + Google Search Console, gửi sơ đồ trang (sitemap)
+- [ ] Tạo hồ sơ Google Business (Google Maps) trỏ về website
+- [ ] Tốc độ tải trang chủ < 3 giây trên 4G
+
+**Đầu ra:** site công khai + báo cáo checklist.
+
+### Giai đoạn 5 – Vận hành (hằng tháng) ≈ "theo dõi sau bán hàng"
+
+| Việc | Tần suất | Chỉ số theo dõi |
+|---|---|---|
+| Xem số khách truy cập, số form báo giá | Hằng tuần | Lượt truy cập, tỷ lệ gửi form |
+| Đăng 2–4 bài kiến thức (ví dụ: "Quy trình công bố mỹ phẩm mất bao lâu?", "MOQ gia công serum là bao nhiêu?") | Hằng tháng | Số bài, thứ hạng từ khóa |
+| Cập nhật sản phẩm / chứng nhận mới | Khi có thay đổi | |
+| Kiểm tra hạn tên miền, tự gia hạn | Hằng quý | Không tên miền nào hết hạn |
+
+---
+
+## 4. Thứ tự triển khai các tên miền
+
+1. **`kimgialong.com`** – làm trước, làm đủ 5 giai đoạn (tạo bộ khung chuẩn).
+2. Các tên miền vai trò **D** – chỉ cần cài chuyển hướng, làm trong 1 buổi.
+3. Các tên miền vai trò **B / C** – dùng lại bộ khung, mỗi site ~1 tuần (chủ yếu là thời gian chuẩn bị nội dung).
+
+---
+
+## 5. Việc anh/chị cần cung cấp để bắt đầu
+
+1. **Danh sách đầy đủ các tên miền** (hiện mới thấy `kimgialong.com` trên Vercel) – điền vào `danh-muc-ten-mien.csv`.
+2. **Vai trò mong muốn** của từng tên miền (A/B/C/D ở mục 2).
+3. Tư liệu cho site chính: logo, ảnh nhà xưởng, chứng nhận, danh sách sản phẩm, hotline/Zalo, email nhận báo giá.
+4. Xác nhận: `kimgialong.com` là site doanh nghiệp, gia công, hay bán lẻ?
